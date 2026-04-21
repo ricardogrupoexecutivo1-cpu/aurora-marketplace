@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { supabase } from '@/lib/supabase'
 
 type ProdutoMarketplace = {
@@ -60,6 +60,7 @@ type PedidoInteresseStorage = {
 const STORAGE_KEYS = {
   pedidoAtual: ['aurora_marketplace_pedido'],
   produtoSelecionado: [
+    'aurora-interesse-produto',
     'aurora_marketplace_interesse_produto',
     'aurora-marketplace-produto-selecionado',
     'marketplace-produto-selecionado',
@@ -67,6 +68,7 @@ const STORAGE_KEYS = {
     'produtoSelecionadoMarketplace',
   ],
   produtos: [
+    'aurora-marketplace-vendedor-produtos',
     'aurora_marketplace_produtos',
     'aurora-marketplace-produtos',
     'marketplace-produtos',
@@ -147,7 +149,12 @@ function normalizarPreco(preco: unknown): number {
   const texto = String(preco ?? '').trim()
   if (!texto) return 0
 
-  const normalizado = texto.replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '')
+  const semMoeda = texto.replace(/[^\d,.-]/g, '')
+  const temVirgula = semMoeda.includes(',')
+  const normalizado = temVirgula
+    ? semMoeda.replace(/\./g, '').replace(',', '.')
+    : semMoeda
+
   const numero = Number(normalizado)
 
   return Number.isFinite(numero) ? numero : 0
@@ -843,7 +850,7 @@ export default function MarketplacePedidoPage() {
   )
 }
 
-const badge: React.CSSProperties = {
+const badge: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: 8,
@@ -858,7 +865,7 @@ const badge: React.CSSProperties = {
   letterSpacing: '0.08em',
 }
 
-const cardBloco: React.CSSProperties = {
+const cardBloco: CSSProperties = {
   border: '1px solid rgba(14, 116, 144, 0.12)',
   background: 'rgba(255,255,255,0.94)',
   borderRadius: 28,
@@ -866,7 +873,7 @@ const cardBloco: React.CSSProperties = {
   padding: 24,
 }
 
-const cardResumo: React.CSSProperties = {
+const cardResumo: CSSProperties = {
   border: '1px solid rgba(14,116,144,0.12)',
   background: '#ffffff',
   borderRadius: 22,
@@ -875,48 +882,48 @@ const cardResumo: React.CSSProperties = {
   gap: 8,
 }
 
-const tituloMini: React.CSSProperties = {
+const tituloMini: CSSProperties = {
   fontSize: 13,
   textTransform: 'uppercase',
   letterSpacing: '0.08em',
   color: '#0f766e',
 }
 
-const numeroMini: React.CSSProperties = {
+const numeroMini: CSSProperties = {
   fontSize: 26,
   fontWeight: 800,
   color: '#0f172a',
   lineHeight: 1,
 }
 
-const textoMini: React.CSSProperties = {
+const textoMini: CSSProperties = {
   margin: 0,
   color: '#475569',
   lineHeight: 1.6,
   fontSize: 14,
 }
 
-const tituloSecao: React.CSSProperties = {
+const tituloSecao: CSSProperties = {
   margin: 0,
   fontSize: 24,
   lineHeight: 1.1,
 }
 
-const paragrafoPadrao: React.CSSProperties = {
+const paragrafoPadrao: CSSProperties = {
   margin: '8px 0 0',
   color: '#475569',
   lineHeight: 1.7,
   fontSize: 15,
 }
 
-const subCard: React.CSSProperties = {
+const subCard: CSSProperties = {
   border: '1px solid rgba(148, 163, 184, 0.18)',
   borderRadius: 18,
   background: '#f8fbff',
   padding: 14,
 }
 
-const labelMini: React.CSSProperties = {
+const labelMini: CSSProperties = {
   display: 'block',
   fontSize: 12,
   textTransform: 'uppercase',
@@ -925,14 +932,14 @@ const labelMini: React.CSSProperties = {
   marginBottom: 6,
 }
 
-const valorMini: React.CSSProperties = {
+const valorMini: CSSProperties = {
   fontSize: 15,
   fontWeight: 700,
   color: '#0f172a',
   lineHeight: 1.6,
 }
 
-const caixaAviso: React.CSSProperties = {
+const caixaAviso: CSSProperties = {
   borderRadius: 20,
   padding: 16,
   border: '1px solid rgba(245, 158, 11, 0.22)',
@@ -941,7 +948,7 @@ const caixaAviso: React.CSSProperties = {
   fontWeight: 700,
 }
 
-const botaoPrincipal: React.CSSProperties = {
+const botaoPrincipal: CSSProperties = {
   border: 'none',
   borderRadius: 18,
   padding: '14px 18px',
@@ -953,7 +960,7 @@ const botaoPrincipal: React.CSSProperties = {
   boxShadow: '0 16px 40px rgba(6, 182, 212, 0.22)',
 }
 
-const botaoSecundario: React.CSSProperties = {
+const botaoSecundario: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -966,7 +973,7 @@ const botaoSecundario: React.CSSProperties = {
   fontWeight: 700,
 }
 
-const pillAtivo: React.CSSProperties = {
+const pillAtivo: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   padding: '8px 12px',
@@ -978,7 +985,7 @@ const pillAtivo: React.CSSProperties = {
   fontSize: 13,
 }
 
-const pillPendente: React.CSSProperties = {
+const pillPendente: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   padding: '8px 12px',
@@ -990,7 +997,7 @@ const pillPendente: React.CSSProperties = {
   fontSize: 13,
 }
 
-const pillNeutro: React.CSSProperties = {
+const pillNeutro: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   padding: '8px 12px',
